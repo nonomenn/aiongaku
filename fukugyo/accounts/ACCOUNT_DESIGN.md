@@ -2,6 +2,7 @@
 作成：2026-12-03／作成者：エージェント（オーナーの確認待ち）
 
 > この設計書は、12/6〜12/20 の開設作業（タスク e01・e02・b01・k01）でそのまま使えるように作っています。
+> **注意：** Etsy は、ショップを開設するときに商品を最低1点登録する必要があります。1点目は制作担当が 12/5（土）に作るので、それを使って開設してください。
 > アカウント開設・本人確認・お金の登録は、オーナー本人が行います。エージェントは代行しません。
 
 ---
@@ -23,34 +24,47 @@
 
 ---
 
-## 1. ブランド名の候補
+## 1. ブランド名（決定案：JapanLearningPress）
 
-条件：
-- 他社の商標やキャラクターを含まない。
-- 子ども向け・学習・旅行の3分野に広げられる。
-- 英語圏の人が発音できる。
+オーナーの条件：海外の人が見て「日本のショップ」とひと目で分かり、信頼感がある名前。
 
-| 候補 | 意味 | 長所 | 短所 |
+| 候補 | ひと目で日本と分かるか | 信頼感 | 判定 |
 |---|---|---|---|
-| **KoyomiKids** | 暦（こよみ）＋Kids | 季節の行事が主軸の商品（案1）に合う。短い | 「Kids」だと、大人向けの旅行商品とずれる |
-| **HinodeLearning** | 日の出＋学び | 学習全般に合い、信頼感がある | 旅行商品には少し硬い |
-| **NihonNookStudio** | 日本＋小さな隅（nook） | 学習・旅行・印刷物のすべてに合う。やわらかい | 少し長い |
+| **JapanLearningPress**（17文字） | ◎ 先頭が「Japan」 | ◎ 「Press」は出版社を思わせる。KDPの出版社名にもそのまま使える | **採用案** |
+| NihonStudyHouse（15文字） | ○ 「Nihon」を知らない人もいる | ○ | 予備 |
+| JapanPaperStudio（16文字） | ◎ | ○ ただし、和紙を売る実物のショップと間違われやすい | 不採用 |
 
-- **推奨：NihonNookStudio。** 3つの事業すべてを1つの名前でカバーでき、フェーズ3の自社サイト名にも使えるためです。
-- 開設前に、オーナーが次の4点を確認してください。いずれもエージェントは未確認です。
-  1. Etsy のショップ名入力欄で空きを確認する。Etsy のショップ名の文字数と使える文字の制限も、入力画面で確認する。
-  2. 同じ名前の Etsy ショップ・BOOTH ショップがないか検索する。
-  3. 特許情報プラットフォーム J-PlatPat と、米国の USPTO の商標検索で、同じ名前の商標がないか確認する。
-  4. `.com` ドメインが空いているか確認する（今は取らなくてよい）。
+- **選んだ理由：**
+  - 先頭の「Japan」で、検索結果でも日本のショップだと分かる。
+  - 「Learning」で、何を売るショップか伝わる。
+  - 「Press」で、出版社のような信頼感が出る。
+  - Etsy・BOOTH・KDP（出版社名）・将来の自社サイトで、同じ名前を使える。
+- **重複の確認：** 2026-12-03 にウェブ検索した範囲では、同じ名前のショップ・出版社は見つかりませんでした。
+- **オーナーが開設時に確認すること：**
+  1. Etsy の入力欄で、ショップ名が使えるか（空き・文字数・使える文字）。
+  2. J-PlatPat と USPTO で、同じ名前の商標がないか。
+- **使えなかったときの順番：** JapanLearningPress → JapanLearningPressJP → NihonStudyHouse
 
----
+### ブランドの素材（作成済み：`accounts/brand/`）
+| ファイル | 使う場所 |
+|---|---|
+| `shop_icon_1000.png` | Etsy のショップアイコン（500×500以上）、BOOTH のアイコン、KDP の出版社ロゴ |
+| `banner_3360x840.png` | Etsy の大きいバナー |
+| `banner_1200x300.png` | Etsy の小さいバナー、BOOTH のヘッダー |
+
+- **デザインの考え方：**
+  - 「学」の朱色の判子（日本の印鑑）で、日本らしさと本物の印象を出す。
+  - 生成り色の紙と、明朝体風の英字で、落ち着いた信頼感を出す。
+  - 右端に青海波（伝統の波模様）を入れる。
+  - 他人の知的財産は使っていない。
+- **キャッチコピー：** 「日本から、本物の日本を。」／ Printable Japanese learning & culture resources — made in Japan（日本で作った、日本語学習と日本文化の印刷教材）
 
 ## 2. Etsy ショップの設計
 
 ### 2-1. 基本設定
 | 項目 | 設定 |
 |---|---|
-| ショップ名 | NihonNookStudio（1章で確認後） |
+| ショップ名 | JapanLearningPress（1章で確認後） |
 | ショップの言語 | 英語 |
 | 国・通貨 | 日本／価格は**米ドル（USD）**で表示する |
 | 受け取り | Payoneer（3章） |
@@ -59,15 +73,15 @@
 
 ### 2-2. ショップの見出し（Shop title、英語）
 ```
-Japan-made printables for curious kids & travelers – learn Japanese, celebrate Japanese seasons
+Japanese learning printables made in Japan – hiragana, kanji, seasons & culture for kids
 ```
-（意味：好奇心のある子どもと旅行者のための、日本で作った印刷教材。日本語を学び、日本の季節を楽しむ）
+（意味：日本で作った日本語学習プリント。子ども向けの、ひらがな・漢字・季節・文化）
 
 ### 2-3. ショップの紹介文（About、英語の下書き）
 ```
 Konnichiwa from Japan!
 
-NihonNookStudio makes printable learning resources about Japan –
+JapanLearningPress makes printable learning resources about Japan –
 Japanese writing practice, seasonal culture activities for kids,
 and practical guides for families visiting Japan.
 
@@ -179,7 +193,7 @@ reviewed, edited and fact-checked by the creator. Any how-to steps were tested b
 ## 5. BOOTH（12/14）
 | 項目 | 設定 |
 |---|---|
-| ショップ名 | NihonNookStudio（日本語の表記は「ニホンヌック工房」） |
+| ショップ名 | JapanLearningPress（日本語の表記は「ジャパン・ラーニング・プレス」） |
 | ログイン | pixiv アカウントが必要です。副業専用のメールで作成します |
 | 紹介文 | 「日本在住の作り手が作る、日本の季節・ことばの学習プリント。英語と日本語の併記版もあります。」 |
 | 商品 | Etsy 商品の日本語版・日英併記版のみ。新規制作はしない（PLAN 3-2） |
@@ -190,10 +204,10 @@ reviewed, edited and fact-checked by the creator. Any how-to steps were tested b
 | 項目 | 設定 |
 |---|---|
 | アカウント | Amazon の個人アカウントとは別に、副業専用のメールで作ることを推奨 |
-| 著者名 | 「NihonNook」などのペンネームを使う。ペンネームの使用は KDP で認められています。Etsy のブランドとそろえる |
+| 著者名 | 出版社名（Publisher）は「Japan Learning Press」にする。著者名はペンネームでもよい（KDP で認められている） |
 | 税務情報 | W-8BEN を入力する。日米租税条約で、米国の源泉徴収率を下げられます。国籍・住所・マイナンバーの入力が必要です。入力内容はオーナーが確認します |
 | 支払い | 日本の銀行口座 |
-| 巻末の誘導 | 「Printable companion worksheets at NihonNookStudio on Etsy」（Etsy の NihonNookStudio で、本と一緒に使える印刷ワークシートを販売中） |
+| 巻末の誘導 | 「Printable companion worksheets at JapanLearningPress on Etsy」（Etsy の JapanLearningPress で、本と一緒に使える印刷ワークシートを販売中） |
 
 ---
 
